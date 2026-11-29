@@ -29,31 +29,24 @@ repositories {
 }
 
 dependencies {
-    @Suppress("GradleDependency")
-    compileOnly("io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT")
-
+    compileOnly("io.papermc.paper:paper-api:26.2.build.+")
     compileOnly("org.projectlombok:lombok:1.18.38")
     annotationProcessor("org.projectlombok:lombok:1.18.38")
-
     compileOnly("com.sk89q.worldguard:worldguard-bukkit:7.1.0-SNAPSHOT")
     compileOnly("com.github.GriefPrevention:GriefPrevention:17.0.0")
 }
 
-val targetJavaVersion = 21
+val targetJavaVersion = 25
 java {
     val javaVersion = JavaVersion.toVersion(targetJavaVersion)
     sourceCompatibility = javaVersion
     targetCompatibility = javaVersion
-    if (JavaVersion.current() < javaVersion) {
-        toolchain.languageVersion.set(JavaLanguageVersion.of(targetJavaVersion))
-    }
+    toolchain.languageVersion.set(JavaLanguageVersion.of(targetJavaVersion))
 }
 
 tasks.withType<JavaCompile>().configureEach {
     options.encoding = "UTF-8"
-    if (targetJavaVersion >= 10 || JavaVersion.current().isJava10Compatible) {
-        options.release.set(targetJavaVersion)
-    }
+    options.release.set(targetJavaVersion)
 }
 
 tasks.withType<Javadoc>().configureEach {
@@ -64,7 +57,6 @@ tasks.withType<Javadoc>().configureEach {
 tasks.jar {
     archiveBaseName.set("CelestCombatJar")
     archiveVersion.set(version.toString())
-
     from(sourceSets["main"].output)
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     exclude("META-INF/*.RSA", "META-INF/*.SF", "META-INF/*.DSA")
@@ -74,7 +66,6 @@ tasks.shadowJar {
     archiveBaseName.set("CelestCombat")
     archiveVersion.set(version.toString())
     archiveClassifier.set("")
-
     from(sourceSets["main"].output)
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     exclude("META-INF/*.RSA", "META-INF/*.SF", "META-INF/*.DSA")
