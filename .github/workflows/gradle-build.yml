@@ -2,23 +2,11 @@ name: Gradle build
 
 on:
   push:
-    branches: [ main ]
+    branches: [ '**' ]
     tags: [ 'v*' ]
-    paths-ignore:
-      - '**.md'
-      - '.gitignore'
-      - 'LICENSE'
   pull_request:
     branches: [ main ]
-    paths-ignore:
-      - '**.md'
-      - '.gitignore'
-      - 'LICENSE'
   workflow_dispatch:
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
 
 jobs:
   build:
@@ -70,9 +58,10 @@ jobs:
         run: ./gradlew javadoc --no-daemon
 
       - name: Upload CelestCombat JAR
+        if: startsWith(github.ref, 'refs/heads/')
         uses: actions/upload-artifact@v4
         with:
-          name: CelestCombat-${{ steps.extract_version.outputs.version }}
+          name: CelestCombat-${{ steps.extract_version.outputs.version }}-${{ steps.extract_version.outputs.commit_sha_short }}
           path: build/libs/CelestCombat-${{ steps.extract_version.outputs.version }}.jar
           retention-days: 90
           if-no-files-found: error
