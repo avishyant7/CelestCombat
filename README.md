@@ -2,13 +2,13 @@
 
 [![Modrinth](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/compact/available/modrinth_vector.svg)](https://modrinth.com/plugin/celestcombat)
 
-A comprehensive combat management plugin for Minecraft servers specializing in PvP environments.
+A comprehensive combat management plugin for Minecraft servers.
 
 ## Requirements
 
-- **Minecraft Version:** 1.21 - 26.1.2
-- **Server Software:** Paper, Purpur, Folia
-- **Java Version:** 21+
+- **Minecraft Version:** 26.2
+- **Server Software:** Paper, Purpur, Folia (verify each fork independently)
+- **Java Version:** 25+
 
 ### Optional Dependencies
 - **WorldGuard** - For safe zone integration and region protection
@@ -18,7 +18,7 @@ A comprehensive combat management plugin for Minecraft servers specializing in P
 
 1. Download the latest release from [Modrinth](https://modrinth.com/plugin/celestcombat)
 2. Place the `.jar` file in your server's `plugins` folder
-3. Restart your server
+3. Restart the server
 4. Configure the plugin in `plugins/CelestCombat/config.yml`
 5. Reload with `/cc reload`
 
@@ -28,7 +28,7 @@ A comprehensive combat management plugin for Minecraft servers specializing in P
 |---------|------------|-------------|
 | `/cc help` | `celestcombat.command.use` | Display command help |
 | `/cc reload` | `celestcombat.command.use` | Reload plugin configuration |
-| `/cc tag <player1> [player2]` | `celestcombat.command.use` | Manually tag players in combat |
+| `/cc tag <player1> [player2]` | `celestcombat.command.use` | Manually tag players |
 | `/cc removetag <player/world/all>` | `celestcombat.command.use` | Remove combat tags |
 
 **Aliases:** `/cc`, `/combat`, `/celestcombat`
@@ -43,13 +43,19 @@ A comprehensive combat management plugin for Minecraft servers specializing in P
 
 ## Building
 
+Requires JDK 25.
+
 ```bash
-git clone https://github.com/NighterDevelopment/CelestCombat.git
+git clone https://github.com/avishyant7/CelestCombat.git
 cd CelestCombat
 ./gradlew build
 ```
 
-The compiled JAR will be available in `build/libs/`
+The compiled JAR will be available in `build/libs/`.
+
+## Compatibility Notes
+
+This branch updates the build target and plugin metadata for Paper API 26.2. A successful compile does not by itself confirm runtime compatibility. Test on a disposable 26.2 server before production use, and verify optional integrations separately.
 
 ## Contributing
 
@@ -61,7 +67,7 @@ The compiled JAR will be available in `build/libs/`
 
 ## Support
 
-- **Issues & Bug Reports:** [GitHub Issues](https://github.com/NighterDevelopment/CelestCombat/issues)
+- **Issues & Bug Reports:** [GitHub Issues](https://github.com/avishyant7/CelestCombat/issues)
 - **Discord Community:** [Join our Discord](https://discord.com/invite/FJN7hJKPyb)
 
 ## Statistics
